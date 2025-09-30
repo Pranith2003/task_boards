@@ -6,7 +6,7 @@ export type Task = {
   status: TaskStatus;
   title: string;
   description: string;
-  createdby: string;
+  createdBy: string;
   dueDate?: string;
   priority: priority;
   order?: number;
@@ -21,7 +21,9 @@ export type Column = {
 export type Board = {
   id: string;
   name: string;
+  description: string;
   createdAt: string;
   status: string;
   tags?: string[];
+  tasks: Task[];
 };

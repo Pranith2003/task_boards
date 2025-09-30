@@ -2,13 +2,13 @@ import { useState, useEffect, useCallback } from "react";
 import type { Task } from "../types";
 
 const STORAGE_KEY = "tasks";
-const INITIAL_TASKS: Task[] = [
+export const INITIAL_TASKS: Task[] = [
   {
     id: "1",
     title: "Research Project",
     description: "Gather requirements and create initial documentation",
     status: "TODO",
-    createdby: "Alice",
+    createdBy: "Alice",
     dueDate: "2025-10-05",
     priority: "HIGH",
   },
@@ -17,7 +17,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Design System",
     description: "Create component library and design tokens",
     status: "TODO",
-    createdby: "Bob",
+    createdBy: "Bob",
     dueDate: "2025-10-10",
     priority: "MEDIUM",
   },
@@ -26,7 +26,7 @@ const INITIAL_TASKS: Task[] = [
     title: "API Integration",
     description: "Implement REST API endpoints",
     status: "IN_PROGRESS",
-    createdby: "Charlie",
+    createdBy: "Charlie",
     dueDate: "2025-10-15",
     priority: "HIGH",
   },
@@ -35,7 +35,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Testing",
     description: "Write unit tests for core functionality",
     status: "DONE",
-    createdby: "Diana",
+    createdBy: "Diana",
     dueDate: "2025-09-28",
     priority: "LOW",
   },
@@ -44,7 +44,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Deployment Setup",
     description: "Configure CI/CD pipeline for staging environment",
     status: "TODO",
-    createdby: "Eve",
+    createdBy: "Eve",
     priority: "HIGH",
   },
   {
@@ -52,7 +52,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Code Review",
     description: "Review pull requests for feature branch",
     status: "IN_PROGRESS",
-    createdby: "Frank",
+    createdBy: "Frank",
     priority: "MEDIUM",
   },
   {
@@ -60,7 +60,7 @@ const INITIAL_TASKS: Task[] = [
     title: "User Authentication",
     description: "Implement JWT-based login and signup flow",
     status: "TODO",
-    createdby: "Grace",
+    createdBy: "Grace",
     priority: "HIGH",
   },
   {
@@ -68,7 +68,7 @@ const INITIAL_TASKS: Task[] = [
     title: "UI Polish",
     description: "Refine layout and typography for dashboard",
     status: "IN_PROGRESS",
-    createdby: "Hank",
+    createdBy: "Hank",
     dueDate: "2025-10-12",
     priority: "LOW",
   },
@@ -77,7 +77,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Analytics Setup",
     description: "Integrate Google Analytics and event tracking",
     status: "TODO",
-    createdby: "Ivy",
+    createdBy: "Ivy",
     dueDate: "2025-11-01",
     priority: "MEDIUM",
   },
@@ -86,7 +86,7 @@ const INITIAL_TASKS: Task[] = [
     title: "Documentation",
     description: "Update README and developer onboarding guide",
     status: "DONE",
-    createdby: "Jack",
+    createdBy: "Jack",
     dueDate: "2025-09-20",
     priority: "LOW",
   },

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Task, Column as ColumnType } from "../../../types";
 import Column from "./Column";
 import { DndContext, type DragEndEvent } from "@dnd-kit/core";
-import useLocalStorage from "../../../hooks/useLocalStorage";
+import { useTaskContext } from "../../context/TaskContext";
 
 const COLUMNS: ColumnType[] = [
   { id: "TODO", title: "To Do", color: "bg-violet" },
@@ -11,7 +11,7 @@ const COLUMNS: ColumnType[] = [
 ];
 
 const Index = () => {
-  const { tasks: initial_tasks } = useLocalStorage();
+  const { tasks: initial_tasks } = useTaskContext();
   const [tasks, setTasks] = useState<Task[]>(initial_tasks);
 
   function handleDragEnd(event: DragEndEvent) {

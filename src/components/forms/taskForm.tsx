@@ -24,7 +24,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ columnId, task, onClose }) => {
       setFormData({
         title: task.title,
         description: task.description,
-        creatorName: task.createdby,
+        creatorName: task.createdBy,
         priority: task.priority,
         dueDate: task?.dueDate ?? "",
       });
@@ -57,7 +57,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ columnId, task, onClose }) => {
         status: columnId as Task["status"],
         title: formData.title.trim(),
         description: formData.description.trim(),
-        createdby: formData.creatorName.trim(),
+        createdBy: formData.creatorName.trim(),
         priority: formData.priority,
         dueDate: formData.dueDate,
         order: maxOrder + 1,

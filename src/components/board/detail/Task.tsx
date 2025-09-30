@@ -45,9 +45,9 @@ const TaskCard = ({ task }: TaskCardProps) => {
       <div className="flex items-center justify-between text-xs text-neutral-500 border-t border-neutral-100 pt-2">
         <div className="flex items-center gap-2">
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-neutral-300 text-xs font-medium text-neutral-600">
-            {task.createdby[0]}
+            {task.createdBy[0]}
           </span>
-          <span>{task.createdby}</span>
+          <span>{task.createdBy}</span>
         </div>
         {task.dueDate && <span className="text-red-400">{task.dueDate}</span>}
       </div>
