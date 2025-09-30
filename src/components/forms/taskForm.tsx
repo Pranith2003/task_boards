@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { X, Calendar, User, Flag, FileText } from "lucide-react";
 import type { Task } from "../../types";
-import useLocalStorage from "../../hooks/useLocalStorage";
+// ...in taskForm.tsx
+import { useTaskContext } from "../context/TaskContext";
 
 interface TaskFormProps {
   columnId: string;
@@ -10,7 +11,7 @@ interface TaskFormProps {
 }
 
 const TaskForm: React.FC<TaskFormProps> = ({ columnId, task, onClose }) => {
-  const { tasks, createTask, updateTask } = useLocalStorage();
+  const { tasks, createTask, updateTask } = useTaskContext();
   const [formData, setFormData] = useState({
     title: "",
     description: "",

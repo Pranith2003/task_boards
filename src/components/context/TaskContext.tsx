@@ -15,6 +15,12 @@ interface TaskContextProps {
   createTask: (task: Task) => void;
   updateTask: (taskId: string, updated: Partial<Task>) => void;
   deleteTask: (taskId: string) => void;
+  boards: Board[];
+  setBoards: React.Dispatch<React.SetStateAction<Board[]>>;
+  createBoard: (board: Board) => void;
+  updateBoard: (id: string, updated: Partial<Board>) => void;
+  deleteBoard: (id: string) => void;
+  getBoard: (id: string) => Board | undefined;
 }
 
 const STORAGE_KEY = "boards";
@@ -49,9 +55,25 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const board = useMemo(
     () => (selectedBoardId ? getBoard(selectedBoardId) : undefined),
-    [selectedBoardId, getBoard]
+    [selectedBoardId, boards]
   );
   const tasks = board?.tasks || [];
+
+  // Board CRUD operations
+  const createBoard = (board: Board) => {
+    setBoards((prev) => [...prev, board]);
+  };
+
+  const updateBoard = (id: string, updated: Partial<Board>) => {
+    setBoards((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, ...updated } : b))
+    );
+  };
+
+  const deleteBoard = (id: string) => {
+    setBoards((prev) => prev.filter((b) => b.id !== id));
+    if (selectedBoardId === id) setSelectedBoardId(null);
+  };
 
   // Task CRUD operations
   const createTask = (task: Task) => {
@@ -100,6 +122,12 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({
         createTask,
         updateTask,
         deleteTask,
+        boards,
+        setBoards,
+        createBoard,
+        updateBoard,
+        deleteBoard,
+        getBoard,
       }}
     >
       {children}

@@ -36,8 +36,10 @@ function useLocalBoards() {
       try {
         setBoards(JSON.parse(stored));
       } catch {
-        setBoards([]);
+        setBoards(INITIAL_BOARDS); // fallback to initial boards
       }
+    } else {
+      setBoards(INITIAL_BOARDS); // if nothing in storage
     }
   }, []);
 

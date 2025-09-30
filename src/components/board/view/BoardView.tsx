@@ -9,12 +9,12 @@ import {
 } from "lucide-react";
 import type { Board } from "../../../types";
 import BoardForm from "../../forms/boardForm";
-import useLocalBoards from "../../../hooks/useLocalBoard";
 import { useNavigate } from "react-router";
+import { useBoards } from "../../context/BoardContext";
 import { useTaskContext } from "../../context/TaskContext";
 
 const BoardView = () => {
-  const { boards, deleteBoard } = useLocalBoards();
+  const { boards, deleteBoard } = useBoards();
   const { setSelectedBoardId } = useTaskContext();
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [editingBoard, setEditingBoard] = useState<Board | null>(null);
