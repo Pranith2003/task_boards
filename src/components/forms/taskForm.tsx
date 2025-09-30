@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { X, Calendar, User, Flag, FileText } from "lucide-react";
 import type { Task } from "../../types";
-// ...in taskForm.tsx
 import { useTaskContext } from "../context/TaskContext";
 
 interface TaskFormProps {
@@ -11,56 +10,61 @@ interface TaskFormProps {
 }
 
 const TaskForm: React.FC<TaskFormProps> = ({ columnId, task, onClose }) => {
-  const { tasks, createTask, updateTask } = useTaskContext();
-  const [formData, setFormData] = useState({
+  const { tasks = [], createTask, updateTask } = useTaskContext();
+  const [formData, setFormData] = useState<{
+    title: string;
+    description: string;
+    creatorName: string;
+    priority: "HIGH" | "MEDIUM" | "LOW";
+    dueDate: string;
+  }>({
     title: "",
     description: "",
     creatorName: "",
-    priority: "MEDIUM" as "HIGH" | "MEDIUM" | "LOW",
-    dueDate: "",
+    priority: "MEDIUM",
+    dueDate: new Date().toISOString().split('T')[0],
   });
 
   useEffect(() => {
     if (task) {
       setFormData({
         title: task.title,
-        description: task.description,
+        description: task.description || '',
         creatorName: task.createdBy,
         priority: task.priority,
-        dueDate: task?.dueDate ?? "",
+        dueDate: task.dueDate || new Date().toISOString().split('T')[0],
       });
-    } else {
-      // Set default due date to today
-      const today = new Date().toISOString().split("T")[0];
-      setFormData((prev) => ({ ...prev, dueDate: today }));
     }
   }, [task]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title.trim() || !formData.creatorName.trim()) return;
+    if (!formData.title.trim() || !formData.creatorName.trim()) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    const taskData = {
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+      createdBy: formData.creatorName.trim(),
+      priority: formData.priority,
+      dueDate: formData.dueDate || undefined,
+    };
 
     if (task) {
-      updateTask(task.id, formData);
+      updateTask(task.id, taskData);
     } else {
-      const existingTasks = tasks.filter((t: Task) => t.id === columnId);
-      const maxOrder =
-        existingTasks.length > 0
-          ? Math.max(
-              ...existingTasks
-                .map((t) => t.order)
-                .filter((order) => typeof order === "number")
-            )
-          : -1;
+      // Get all tasks for the current column to calculate the next order
+      const columnTasks = tasks.filter((t: Task) => t.status === columnId);
+      const maxOrder = columnTasks.length > 0
+        ? Math.max(...columnTasks.map(t => t.order || 0))
+        : 0;
 
       createTask({
-        id: `${columnId}-${Date.now()}`,
-        status: columnId as Task["status"],
-        title: formData.title.trim(),
-        description: formData.description.trim(),
-        createdBy: formData.creatorName.trim(),
-        priority: formData.priority,
-        dueDate: formData.dueDate,
+        ...taskData,
+        id: `task-${Date.now()}`,
+        status: columnId as Task['status'],
         order: maxOrder + 1,
       });
     }

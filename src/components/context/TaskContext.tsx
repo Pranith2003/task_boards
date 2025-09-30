@@ -80,7 +80,19 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({
     if (!selectedBoardId) return;
     setBoards((prev) =>
       prev.map((b) =>
-        b.id === selectedBoardId ? { ...b, tasks: [...b.tasks, task] } : b
+        b.id === selectedBoardId 
+          ? { 
+              ...b, 
+              tasks: [
+                ...b.tasks, 
+                {
+                  ...task,
+                  createdAt: new Date().toISOString(),
+                  updatedAt: new Date().toISOString()
+                }
+              ] 
+            } 
+          : b
       )
     );
   };
@@ -93,7 +105,13 @@ export const TaskProvider: React.FC<{ children: React.ReactNode }> = ({
           ? {
               ...b,
               tasks: b.tasks.map((t) =>
-                t.id === taskId ? { ...t, ...updated } : t
+                t.id === taskId 
+                  ? { 
+                      ...t, 
+                      ...updated, 
+                      updatedAt: new Date().toISOString() 
+                    } 
+                  : t
               ),
             }
           : b
